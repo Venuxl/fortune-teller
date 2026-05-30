@@ -15,9 +15,9 @@ The name venux vens comes from my birth month and star sign
 ## Planned Features
 - Add birth day input for precise star sign calculation
 - Expand fortune pool with more varied readings per sign
-- Introduce shadow fortunes — darker, more cautionary readings for balance
+- Introduce shadow fortunes darker, more cautionary readings for balance
 - Daily fortune system that gives you a new reading each day automatically
-- Compatibility checker — enter two names and birth months to get a cosmic compatibility score
+- Compatibility checker enter two names and birth months to get a cosmic compatibility score
 - Animated fortune reveal with more dramatic effects
 - Mobile optimised layout improvements
 - Save your fortune and share it as an image
