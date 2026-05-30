@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <link rel="stylesheet" href="style.css" />
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cosmic Fortune Teller</title>
+  </head>
+
+    <body>
+
+        <!-- The whole page sits inside this wrapper -->
+        <div class="page-wrapper">
+      
+          <!-- Title section at the top -->
+          <div class="title-section">
+            <p class="orb">🔮</p>
+            <h1>Cosmic Fortune Teller</h1>
+            <p class="subtitle">The stars hold your destiny</p>
+          </div>
+      
+          <!-- Input: Your Name -->
+          <div class="card">
+            <label class="field-label">Your Name</label>
+            <input type="text" id="nameInput" placeholder="Enter your name..." />
+          </div>
+      
+          <!-- Input: Birth Month -->
+          <div class="card">
+            <label class="field-label">Birth Month</label>
+            <div id="monthsGrid">
+              <!-- Months will be added here by JavaScript -->
+            </div>
+          </div>
+      
+          <!-- The button -->
+          <button id="generateBtn" disabled>✦ Reveal Your Fortune ✦</button>
+      
+          <!-- Fortune result (hidden until button is clicked) -->
+          <div class="card" id="fortuneResult" style="display: none;">
+            <p id="greeting"></p>
+            <p id="signGlyph"></p>
+            <p id="signName"></p>
+            <p id="fortuneText"></p>
+            <p id="luckyNumber"></p>
+          </div>
+      
+        </div>
+        <script src="script.js"></script>
+      </body>
+
+
+</html>

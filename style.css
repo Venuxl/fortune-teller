@@ -1,0 +1,222 @@
+/* Import fancy fonts from Google - Cinzel for headings, Crimson Text for body */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;1,400&display=swap');
+
+/* ===== BASE PAGE ===== */
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;           /* vh means viewport height - fills the whole screen */
+  background-color: #0a0015;   /* very dark purple-black */
+  font-family: 'Crimson Text', serif;
+  color: #e9d8ff;              /* soft lavender white for all text */
+}
+
+/* ===== STARS BACKGROUND ===== */
+/* This canvas sits behind everything - JavaScript will draw stars on it */
+#starsCanvas {
+  position: fixed;    /* stays in place even when you scroll */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;         /* z-index controls layering - 0 means behind everything */
+}
+
+/* ===== PAGE WRAPPER ===== */
+.page-wrapper {
+  position: relative;
+  z-index: 1;              /* sits on top of the stars canvas */
+  max-width: 520px;        /* keeps content from stretching too wide */
+  margin: 0 auto;          /* centers it horizontally */
+  padding: 2rem 1rem 3rem;
+}
+
+/* ===== TITLE SECTION ===== */
+.title-section {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.orb {
+  font-size: 3.5rem;
+  margin: 0 0 0.5rem;
+  display: block;
+  animation: float 4s ease-in-out infinite; /* floats up and down forever */
+}
+
+/* This is the float animation the orb uses */
+@keyframes float {
+  0%   { transform: translateY(0px); }    /* start position */
+  50%  { transform: translateY(-12px); }  /* moves up 12px halfway */
+  100% { transform: translateY(0px); }    /* back to start */
+}
+
+h1 {
+  font-family: 'Cinzel', serif;
+  font-size: 2rem;
+  color: #d9b8ff;
+  margin: 0 0 0.25rem;
+  letter-spacing: 0.05em;
+}
+
+.subtitle {
+  color: #a78bca;
+  font-style: italic;
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+/* ===== CARDS ===== */
+.card {
+  background: rgba(30, 10, 60, 0.75);   /* rgba = red, green, blue, opacity */
+  border: 1px solid #7c3aed55;           /* the 55 at the end makes it semi-transparent */
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+/* ===== LABELS ===== */
+.field-label {
+  display: block;
+  font-family: 'Cinzel', serif;
+  font-size: 0.75rem;
+  color: #a78bca;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+}
+
+/* ===== NAME INPUT ===== */
+#nameInput {
+  width: 100%;
+  background: rgba(15, 5, 35, 0.8);
+  border: 1px solid #6d28d966;
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  color: #e9d8ff;
+  font-family: 'Crimson Text', serif;
+  font-size: 1.1rem;
+  box-sizing: border-box;   /* stops the input from overflowing its container */
+  outline: none;
+}
+
+#nameInput::placeholder {
+  color: #6b4c8a;           /* dimmer color for placeholder text */
+}
+
+#nameInput:focus {
+  border-color: #9b59ff;    /* glows purple when you click into it */
+}
+
+/* ===== MONTH BUTTONS GRID ===== */
+#monthsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);  /* 4 equal columns */
+  gap: 8px;
+}
+
+.month-btn {
+  background: rgba(15, 5, 35, 0.8);
+  border: 1px solid #6d28d966;
+  border-radius: 8px;
+  padding: 0.5rem 0.25rem;
+  color: #c4a0f0;
+  font-family: 'Cinzel', serif;
+  font-size: 0.7rem;
+  cursor: pointer;           /* shows the hand cursor on hover */
+  transition: all 0.15s;    /* smooth animation on hover */
+  text-align: center;
+}
+
+.month-btn:hover {
+  background: rgba(100, 40, 180, 0.3);
+  border-color: #9b59ff;
+  color: #e9d8ff;
+}
+
+/* This class gets added by JavaScript when a month is selected */
+.month-btn.selected {
+  background: rgba(100, 40, 180, 0.5);
+  border-color: #9b59ff;
+  color: #ffffff;
+}
+
+/* ===== GENERATE BUTTON ===== */
+#generateBtn {
+  width: 100%;
+  background: #5b21b6;
+  border: none;
+  border-radius: 12px;
+  padding: 1rem;
+  color: #f3e8ff;
+  font-family: 'Cinzel', serif;
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+#generateBtn:hover:not([disabled]) {
+  background: #7c3aed;
+  transform: translateY(-2px);   /* lifts up slightly on hover */
+}
+
+#generateBtn[disabled] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ===== FORTUNE RESULT ===== */
+#fortuneResult {
+  text-align: center;
+  margin-top: 1.25rem;
+  animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+#signGlyph {
+  font-size: 3rem;
+  margin: 0.5rem 0;
+}
+
+#signName {
+  font-family: 'Cinzel', serif;
+  font-size: 1.3rem;
+  color: #d9b8ff;
+  margin: 0 0 0.5rem;
+}
+
+#greeting {
+  font-family: 'Cinzel', serif;
+  font-size: 0.9rem;
+  color: #c4a0f0;
+  letter-spacing: 0.05em;
+}
+
+#fortuneText {
+  font-size: 1.2rem;
+  font-style: italic;
+  line-height: 1.8;
+  color: #e2d4f8;
+}
+
+#luckyNumber {
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  color: #9b72cc;
+  letter-spacing: 0.05em;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  text-align: center;
+  margin-top: 2rem;
+  font-family: 'Cinzel', serif;
+  font-size: 0.7rem;
+  color: #4a2d6e;
+  letter-spacing: 0.15em;
+}
